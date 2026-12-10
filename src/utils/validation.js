@@ -11,7 +11,6 @@ const validateSignUpData = (req) => {
 
 const validateEditProfileData = (req) => {
   const allowedEditFields = ["first_name", "last_name", "password", "gender", "about"];
-
   const isEditAllowed = Object.keys(req.body).every((field) => allowedEditFields.includes(field));
   return isEditAllowed;
 };

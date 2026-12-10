@@ -58,4 +58,31 @@ connectionRouter.post("/request/send/:status/:toUserId", userAuth, async (req, r
   }
 });
 
+connectionRouter.post("/request/review/:status/:requestId", userAuth, async (req, res) => {
+  try {
+    const { status, requestId } = req.params;
+    const loggedInUser = req.user;
+    const allowedStatusTypes = ["accepted", "rejected"];
+
+    if (!allowedStatusTypes.includes(status)) {
+      return res.status(400).send("This status type is not of interested, rejected");
+    }
+
+    const existingConnectionRequest = await connectionRequestModel.findOne({
+      _id: requestId,
+      toUserId: loggedInUser._id,
+      status: "interested",
+    });
+    console.log(existingConnectionRequest, loggedInUser)
+    if (!existingConnectionRequest) {
+      return res.status(404).send("Connection request not found");
+    }
+    existingConnectionRequest.status = status;
+    const data = await existingConnectionRequest.save();
+    res.json({ message: "Connection request data" + data, status });
+  } catch (err) {
+    return res.status(400).send(err.message);
+  }
+});
+
 module.exports = { connectionRouter };

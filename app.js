@@ -14,10 +14,12 @@ app.use(cookieParser());
 const { authRouter } = require("./src/routes/auth");
 const { profileRouter } = require("./src/routes/profile");
 const { connectionRouter } = require("./src/routes/request.js");
+const { userRouter } = require("./src/routes/user.js");
 
 app.use("/", authRouter);
 app.use("/", profileRouter);
 app.use("/", connectionRouter);
+app.use("/", userRouter)
 // app.post("/signup", async (req, res) => {
 //   try {
 //     console.log(req.body);
