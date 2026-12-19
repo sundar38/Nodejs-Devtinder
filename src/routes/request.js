@@ -65,7 +65,7 @@ connectionRouter.post("/request/review/:status/:requestId", userAuth, async (req
     const allowedStatusTypes = ["accepted", "rejected"];
 
     if (!allowedStatusTypes.includes(status)) {
-      return res.status(400).send("This status type is not of interested, rejected");
+      return res.status(400).send("This status type is not of accepted, rejected");
     }
 
     const existingConnectionRequest = await connectionRequestModel.findOne({
